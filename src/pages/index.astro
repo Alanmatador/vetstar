@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Servicios from '../components/Servicios.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Horarios from '../components/Horarios.astro';
+import Promociones from '../components/Promociones.astro';
+import Resenas from '../components/Resenas.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Servicios />
+    <Nosotros />
+    <Horarios />
+    <Promociones />
+    <Resenas />
+    <Contacto />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

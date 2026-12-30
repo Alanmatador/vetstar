@@ -1,0 +1,34 @@
+---
+import { servicios } from '../data/site';
+---
+
+<section id="servicios" class="section">
+  <div class="container">
+    <header class="section__head">
+      <span class="section__eyebrow">Servicios</span>
+      <h2 class="section__title">Todo lo que tu mascota necesita</h2>
+      <p class="section__lead">Desde la primera vacuna hasta una cirugía, te acompañamos en cada etapa.</p>
+    </header>
+
+    <div class="grid grid--3">
+      {servicios.map((s) => (
+        <article class="card servicio">
+          <span class="servicio__icono" aria-hidden="true">{s.icono}</span>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicio { transition: transform 0.2s, box-shadow 0.2s; }
+  .servicio:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .servicio__icono {
+    display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1rem;
+    border-radius: 16px; background: var(--c-primary-50); font-size: 1.6rem;
+  }
+  h3 { font-size: 1.2rem; color: var(--c-primary); }
+  p { color: var(--c-muted); margin: 0; }
+</style>

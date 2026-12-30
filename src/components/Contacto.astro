@@ -1,0 +1,103 @@
+---
+import { negocio } from '../data/site';
+---
+
+<section id="contacto" class="section section--soft">
+  <div class="container">
+    <header class="section__head">
+      <span class="section__eyebrow">Contáctanos</span>
+      <h2 class="section__title">Agenda la cita de tu mascota</h2>
+      <p class="section__lead">Escríbenos y te respondemos por WhatsApp a la brevedad.</p>
+    </header>
+
+    <div class="contacto">
+      <!-- Formulario: no requiere servidor. Arma un mensaje y abre WhatsApp. -->
+      <form class="card form" data-form novalidate>
+        <label>
+          Tu nombre
+          <input name="nombre" type="text" required autocomplete="name" />
+        </label>
+        <label>
+          Nombre y especie de tu mascota
+          <input name="mascota" type="text" placeholder="Ej. Luna, perrita" required />
+        </label>
+        <label>
+          Motivo de la visita
+          <select name="motivo">
+            <option>Consulta general</option>
+            <option>Vacunación</option>
+            <option>Desparasitación</option>
+            <option>Cirugía / esterilización</option>
+            <option>Estética</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>
+          Mensaje (opcional)
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+        <p class="form__error" data-error role="alert"></p>
+        <button class="btn btn--whatsapp" type="submit">Enviar por WhatsApp</button>
+      </form>
+
+      <div class="info">
+        <ul class="card datos">
+          <li><span aria-hidden="true">📍</span><a href={negocio.mapsUrl} target="_blank" rel="noopener">{negocio.direccion.calle}, {negocio.direccion.colonia}, {negocio.direccion.cp} Tlalnepantla, Méx.</a></li>
+          <li><span aria-hidden="true">📞</span><a href={`tel:${negocio.telefonoE164}`}>{negocio.telefono}</a></li>
+          <li><span aria-hidden="true">💬</span><a href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener">WhatsApp {negocio.telefono}</a></li>
+          {negocio.email && <li><span aria-hidden="true">✉️</span><a href={`mailto:${negocio.email}`}>{negocio.email}</a></li>}
+          <li><span aria-hidden="true">👍</span><a href={negocio.redes.facebook} target="_blank" rel="noopener">facebook.com/vetstar7</a></li>
+        </ul>
+        <iframe
+          class="mapa"
+          title="Mapa de ubicación de VetStar"
+          src={negocio.mapsEmbed}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .contacto { grid-template-columns: 1fr 1fr; } }
+  .form { display: grid; gap: 1rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 700; font-size: 0.95rem; }
+  input, select, textarea {
+    font: inherit; font-weight: 400; padding: 0.75rem 0.9rem;
+    border: 1.5px solid var(--c-border); border-radius: var(--radius-sm); background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--c-primary); outline: none; box-shadow: 0 0 0 3px var(--c-primary-50); }
+  .form__error { color: #a12a2a; margin: 0; font-weight: 700; }
+  .form__error:empty { display: none; }
+  .form .btn { justify-self: start; }
+  .info { display: grid; gap: 1.5rem; }
+  .datos { list-style: none; margin: 0; display: grid; gap: 0.9rem; }
+  .datos li { display: flex; gap: 0.75rem; }
+  .datos a { color: var(--c-text); text-decoration: none; }
+  .datos a:hover { color: var(--c-primary); text-decoration: underline; }
+  .mapa { width: 100%; min-height: 280px; border: 0; border-radius: var(--radius); }
+</style>
+
+<script define:vars={{ whatsapp: negocio.whatsapp }}>
+  const form = document.querySelector('[data-form]');
+  const error = document.querySelector('[data-error]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const nombre = String(d.get('nombre') || '').trim();
+    const mascota = String(d.get('mascota') || '').trim();
+    if (!nombre || !mascota) {
+      error.textContent = 'Por favor escribe tu nombre y el de tu mascota.';
+      return;
+    }
+    error.textContent = '';
+    const texto =
+      `Hola VetStar, soy ${nombre}.\n` +
+      `Mascota: ${mascota}\n` +
+      `Motivo: ${d.get('motivo')}\n` +
+      (d.get('mensaje') ? `Mensaje: ${d.get('mensaje')}` : '');
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+</script>

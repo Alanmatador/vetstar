@@ -1,0 +1,48 @@
+---
+import { resenas, negocio } from '../data/site';
+---
+
+<section id="resenas" class="section">
+  <div class="container">
+    <header class="section__head">
+      <span class="section__eyebrow">Reseñas</span>
+      <h2 class="section__title">Lo que dicen nuestros clientes</h2>
+      <p class="resumen">
+        <span class="resumen__num">{negocio.calificacion.valor.toFixed(1)}</span>
+        <span class="stars" aria-label={`${negocio.calificacion.valor} de 5 estrellas`}>★★★★★</span>
+        <span>{negocio.calificacion.total} reseñas en Google</span>
+      </p>
+    </header>
+
+    <div class="grid grid--2">
+      {resenas.map((r) => (
+        <figure class="card resena">
+          <div class="stars" aria-label={`${r.estrellas} de 5 estrellas`}>{'★'.repeat(r.estrellas)}</div>
+          <blockquote>{r.texto}</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">{r.autor[0]}</span>
+            <span><strong>{r.autor}</strong><br /><small>{r.fecha} · Google</small></span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="mas">
+      <a class="btn btn--ghost" href={negocio.mapsUrl} target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .resumen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; color: var(--c-muted); }
+  .resumen__num { font-size: 2.6rem; font-weight: 900; color: var(--c-primary); line-height: 1; }
+  .stars { color: var(--c-star); font-size: 1.2rem; letter-spacing: 2px; }
+  .resena { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+  blockquote { margin: 0; color: var(--c-text); font-size: 1.02rem; }
+  blockquote::before { content: '“'; font-size: 2.5rem; line-height: 0; vertical-align: -0.45em; color: var(--c-accent); margin-right: 0.15rem; }
+  figcaption { display: flex; gap: 0.75rem; align-items: center; margin-top: auto; }
+  figcaption small { color: var(--c-muted); }
+  .avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c-primary); color: #fff; font-weight: 800; }
+  .mas { text-align: center; margin-top: 2.5rem; }
+  .mas .btn { color: var(--c-primary); }
+</style>

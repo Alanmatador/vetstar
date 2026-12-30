@@ -1,0 +1,60 @@
+---
+import { negocio } from '../data/site';
+const wa = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(negocio.mensajeWhatsApp)}`;
+---
+
+<section id="inicio" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <p class="hero__rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>{negocio.calificacion.valor.toFixed(1)}</strong> en Google · {negocio.calificacion.total} reseñas
+      </p>
+      <h1>Cuidamos a tu mascota <span>como parte de la familia</span></h1>
+      <p class="hero__lead">
+        Clínica veterinaria en Acueducto Tenayuca, Tlalnepantla. Consultas, vacunas, cirugía y seguimiento con un trato
+        cercano y explicaciones claras.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={wa} target="_blank" rel="noopener">Agenda por WhatsApp</a>
+        <a class="btn btn--ghost" href={`tel:${negocio.telefonoE164}`}>Llamar {negocio.telefono}</a>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <!-- Sustituye esta ilustración por una foto real de la clínica: /public/images/hero.webp -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="180" fill="#e8f3f2" />
+        <circle cx="200" cy="200" r="130" fill="#0f5e5a" opacity=".08" />
+        <g fill="#0f5e5a">
+          <ellipse cx="200" cy="245" rx="70" ry="58" />
+          <ellipse cx="130" cy="170" rx="28" ry="36" />
+          <ellipse cx="270" cy="170" rx="28" ry="36" />
+          <ellipse cx="170" cy="125" rx="25" ry="33" />
+          <ellipse cx="230" cy="125" rx="25" ry="33" />
+        </g>
+        <path d="M200 240 l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z" fill="#f2994a" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(1200px 500px at 100% 0%, var(--c-primary-50), transparent 60%),
+      linear-gradient(180deg, #fff, var(--c-bg-soft));
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem);
+  }
+  .hero__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .hero__inner { grid-template-columns: 1.15fr 0.85fr; } }
+
+  .hero__rating { display: inline-flex; gap: 0.4rem; align-items: center; background: #fff; border: 1px solid var(--c-border); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: var(--fs-sm); color: var(--c-muted); }
+  .stars { color: var(--c-star); letter-spacing: 1px; }
+  h1 { font-size: var(--fs-hero); font-weight: 900; color: var(--c-primary); margin-top: 1.2rem; }
+  h1 span { color: var(--c-accent-600); display: block; }
+  .hero__lead { font-size: var(--fs-lg); color: var(--c-muted); max-width: 34ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+  .hero__actions .btn--ghost { color: var(--c-primary); }
+  .hero__art svg { width: min(100%, 420px); margin-inline: auto; }
+</style>

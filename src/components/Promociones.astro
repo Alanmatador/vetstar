@@ -1,0 +1,43 @@
+---
+import { promociones, negocio } from '../data/site';
+const wa = (t: string) =>
+  `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(`Hola VetStar, me interesa la promoción "${t}".`)}`;
+---
+
+<section id="promociones" class="section section--soft">
+  <div class="container">
+    <header class="section__head">
+      <span class="section__eyebrow">Promociones</span>
+      <h2 class="section__title">Ofertas del mes</h2>
+      <p class="section__lead">Aprovecha nuestras promociones vigentes. Pregunta por disponibilidad.</p>
+    </header>
+
+    <div class="grid grid--3">
+      {promociones.map((p) => (
+        <article class:list={['card', 'promo', { 'promo--destacada': p.destacado }]}>
+          {p.destacado && <span class="promo__badge">Destacada</span>}
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+          <p class="promo__vigencia">{p.vigencia}</p>
+          <a class="btn btn--ghost" href={wa(p.titulo)} target="_blank" rel="noopener">La quiero</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .promo { position: relative; display: flex; flex-direction: column; }
+  .promo h3 { color: var(--c-primary); }
+  .promo p { color: var(--c-muted); }
+  .promo__vigencia { font-size: var(--fs-sm); font-weight: 700; color: var(--c-accent-600) !important; margin-top: auto; }
+  .promo .btn { align-self: flex-start; color: var(--c-primary); }
+  .promo--destacada { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+  .promo--destacada h3, .promo--destacada p { color: #fff !important; }
+  .promo--destacada .btn { color: #fff; }
+  .promo__badge {
+    position: absolute; top: -12px; right: 1.25rem;
+    background: var(--c-accent); color: #fff; font-size: 0.78rem; font-weight: 800;
+    padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+</style>

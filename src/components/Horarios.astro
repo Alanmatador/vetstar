@@ -1,0 +1,71 @@
+---
+import { horarios, negocio } from '../data/site';
+
+const fmt = (h: string) => {
+  const [hh, mm] = h.split(':').map(Number);
+  const sufijo = hh >= 12 ? 'p. m.' : 'a. m.';
+  const h12 = hh % 12 === 0 ? 12 : hh % 12;
+  return `${h12}:${String(mm).padStart(2, '0')} ${sufijo}`;
+};
+---
+
+<section id="horarios" class="section">
+  <div class="container horarios">
+    <div>
+      <span class="section__eyebrow">Horarios</span>
+      <h2 class="section__title">¿Cuándo visitarnos?</h2>
+      <p class="section__lead">Te recomendamos agendar por WhatsApp para atenderte sin esperas.</p>
+      <p class="estado" data-estado aria-live="polite"></p>
+      <address>
+        {negocio.direccion.calle}, {negocio.direccion.colonia},<br />
+        {negocio.direccion.cp} {negocio.direccion.municipio}, {negocio.direccion.estado}
+      </address>
+    </div>
+
+    <table class="card tabla" data-horarios={JSON.stringify(horarios)}>
+      <caption class="sr-only">Horario de atención semanal</caption>
+      <tbody>
+        {horarios.map((h, i) => (
+          <tr data-dia={(i + 1) % 7}>
+            <th scope="row">{h.dia}</th>
+            <td>{h.abre && h.cierra ? `${fmt(h.abre)} – ${fmt(h.cierra)}` : 'Cerrado'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .horarios { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .horarios { grid-template-columns: 1fr 1fr; } }
+  address { font-style: normal; color: var(--c-muted); }
+  .estado { font-weight: 800; display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; }
+  .estado:empty { display: none; }
+  :global(.estado.is-open) { background: #e4f7ea; color: #1b7a3a; }
+  :global(.estado.is-closed) { background: #fdecec; color: #a12a2a; }
+  .tabla { width: 100%; border-collapse: collapse; padding: 0.5rem 1.5rem; }
+  .tabla th, .tabla td { padding: 0.85rem 0; border-bottom: 1px solid var(--c-border); text-align: left; }
+  .tabla tr:last-child th, .tabla tr:last-child td { border-bottom: 0; }
+  .tabla td { text-align: right; color: var(--c-muted); }
+  :global(.tabla tr.is-today) th, :global(.tabla tr.is-today) td { color: var(--c-primary); font-weight: 800; }
+</style>
+
+<script>
+  // Marca el día actual y muestra "Abierto ahora / Cerrado" con la hora de CDMX.
+  const tabla = document.querySelector<HTMLTableElement>('[data-horarios]');
+  const estado = document.querySelector<HTMLElement>('[data-estado]');
+  if (tabla && estado) {
+    const horarios = JSON.parse(tabla.dataset.horarios || '[]');
+    const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Mexico_City' }));
+    const dia = ahora.getDay(); // 0 = domingo
+    const idx = (dia + 6) % 7; // lunes = 0
+    tabla.querySelector(`tr[data-dia="${dia}"]`)?.classList.add('is-today');
+    const h = horarios[idx];
+    const min = ahora.getHours() * 60 + ahora.getMinutes();
+    const aMin = (t: string) => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
+    const abierto = h?.abre && h?.cierra && min >= aMin(h.abre) && min < aMin(h.cierra);
+    estado.textContent = abierto ? '● Abierto ahora' : '● Cerrado en este momento';
+    estado.classList.add(abierto ? 'is-open' : 'is-closed');
+  }
+</script>
